@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>NEON RUSH – IMPOSSIBLE RUN</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="stat"><small>SCORE</small><b id="hScore">0</b></div>
+  <div class="stat"><small>COINS</small><b id="hCoins">0</b></div>
+  <div class="stat"><small>DISTANCE</small><b id="hDist">0m</b></div>
+  <div class="stat"><small>SPEED</small><b id="hSpeed">0</b></div>
+  <div class="stat"><small>COMBO</small><b id="hCombo">x1</b></div>
+  <button id="btnPause" class="icon" aria-label="Pause">II</button>
+  <div id="powers"></div>
+  <div id="toast"></div>
+</div>
+
+<section id="menu" class="screen">
+  <h1 class="logo">NEON<span>RUSH</span></h1>
+  <h2 class="sub">IMPOSSIBLE RUN</h2>
+  <div class="records">
+    <div><small>HIGH SCORE</small><b id="mBest">0</b></div>
+    <div><small>BEST COINS</small><b id="mCoins">0</b></div>
+    <div><small>WALLET</small><b id="mWallet">0</b></div>
+  </div>
+  <button class="btn primary" id="btnPlay">PLAY</button>
+  <button class="btn" id="btnLocker">LOCKER &amp; DAILY</button>
+  <button class="btn" id="btnHow">HOW TO PLAY</button>
+  <button class="btn" id="btnSettings">SETTINGS</button>
+</section>
+
+<section id="how" class="screen hidden">
+  <h2>HOW TO PLAY</h2>
+  <ul class="list">
+    <li><b>Move:</b> ← → or A / D. On touch, swipe left or right.</li>
+    <li><b>Jump:</b> ↑, W or Space over low barriers. Swipe up.</li>
+    <li><b>Slide:</b> ↓ or S under high gates. Swipe down.</li>
+    <li><b>Coins</b> build a combo that raises your score multiplier.</li>
+    <li><b>Near misses</b> grazing an obstacle earn bonus points.</li>
+    <li><b>Power-ups:</b> Magnet pulls coins, Shield absorbs one hit, Boost makes you fast and untouchable, Double doubles coins.</li>
+  </ul>
+  <button class="btn back">BACK</button>
+</section>
+
+<section id="settings" class="screen hidden">
+  <h2>SETTINGS</h2>
+  <label class="row">Volume <input type="range" id="vol" min="0" max="100" value="60"></label>
+  <label class="row">Music <input type="checkbox" id="musicOn" checked></label>
+  <label class="row">Mute all <input type="checkbox" id="mute"></label>
+  <button class="btn danger" id="btnReset">RESET PROGRESS</button>
+  <button class="btn back">BACK</button>
+</section>
+
+<section id="locker" class="screen hidden">
+  <h2>LOCKER</h2>
+  <p class="wallet">Wallet: <b id="lWallet">0</b> coins</p>
+  <div id="daily" class="card"></div>
+  <h3>Skins</h3>
+  <div id="skins" class="skins"></div>
+  <h3>Achievements</h3>
+  <div id="achs" class="achs"></div>
+  <button class="btn back">BACK</button>
+</section>
+
+<section id="pause" class="screen hidden">
+  <h2>PAUSED</h2>
+  <button class="btn primary" id="btnResume">RESUME</button>
+  <button class="btn" id="btnQuit">MAIN MENU</button>
+</section>
+
+<section id="over" class="screen hidden">
+  <h2 id="oTitle">GAME OVER</h2>
+  <div id="oBest" class="newbest hidden">★ NEW PERSONAL BEST ★</div>
+  <div class="records">
+    <div><small>SCORE</small><b id="oScore">0</b></div>
+    <div><small>BEST</small><b id="oHigh">0</b></div>
+    <div><small>COINS</small><b id="oCoins">0</b></div>
+    <div><small>DISTANCE</small><b id="oDist">0m</b></div>
+  </div>
+  <p id="oBonus"></p>
+  <button class="btn primary" id="btnRetry">RETRY</button>
+  <button class="btn" id="btnShare">SHARE SCORE</button>
+  <button class="btn" id="btnMenu">MAIN MENU</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
